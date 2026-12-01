@@ -72,7 +72,8 @@ example.hbox
 
 资源对象包含 `share_id`、`file_name`、`extension`、`size_bytes`、`sha256` 和 `availability_at_export`。
 
-- `file_name` 只允许文件名，不得包含目录路径；扩展名统一为小写且以点号开头。
+- `file_name` 只允许文件名，不得包含目录路径。
+- `extension` 按 v1 模式写入：空字符串，或若干以点号开头的小写字母数字片段，最长 32。本地后缀含连字符、下划线或其他字符时写成空字符串，不得因此拒绝整个条目；`file_name` 与 `sha256` 仍保留原文件名和指纹。字母数字后缀在导出时转为小写。
 - `size_bytes` 为非负整数或 `null`；`sha256` 为 64 位小写十六进制摘要或 `null`。
 - `availability_at_export` 取值为 `present` 或 `missing`。资源在导出时缺失时，允许保留已知大小和指纹，也允许填空。
 - 导出时资源存在的，计算其 SHA-256；分享包只记录元数据，不携带原始资源。
